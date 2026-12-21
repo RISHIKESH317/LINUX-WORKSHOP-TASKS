@@ -83,7 +83,7 @@ LINUX-WORKSHOP-TASKS/
 ---
 
 ## Environment
-- **Operating System:** Ubuntu Linux (Virtual Machine / Lab Environment)
+- **Operating System:** GURU Linux (Virtual Machine )
 - **Shell:** Bash
 - **Version Control:** Git
 - **Repository Hosting:** GitHub
