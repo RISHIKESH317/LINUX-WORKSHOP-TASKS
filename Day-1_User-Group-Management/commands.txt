@@ -1,0 +1,75 @@
+# Day 1 – Linux User and Group Management Commands
+# Author: RISHIKESH | Register Number: 7376241EC274
+
+## 1. Environment Verification
+whoami
+id
+openssl version
+command -v useradd
+command -v groupadd
+command -v chpasswd
+command -v chage
+
+## 2. Backup Account Configuration Files (Before Making Changes)
+sudo install -d -m 700 /root/day1_account_backup
+sudo cp -a /etc/passwd /etc/group /etc/shadow /etc/gshadow /root/day1_account_backup/
+sudo ls -l /root/day1_account_backup
+
+## 3. Manual Group Creation Reference (Task 1)
+sudo groupadd developers
+sudo groupadd testers
+sudo groupadd devops
+sudo groupadd support
+sudo groupadd hr
+sudo groupadd finance
+sudo groupadd sales
+sudo groupadd marketing
+sudo groupadd designers
+sudo groupadd analysts
+getent group developers testers devops support hr finance sales marketing designers analysts
+
+## 4. Manual Single User Creation Reference (Task 2)
+sudo useradd -m -s /bin/bash -g developers dev01
+id dev01
+getent passwd dev01
+ls -ld /home/dev01
+
+## 5. Run Automated Group and User Creation Script (Tasks 1, 2, 6)
+chmod +x user_management.sh
+sudo ./user_management.sh
+
+## 6. Run Automated Password Generation & First-Login Expiry Script (Tasks 3, 4, 6)
+chmod +x password_management.sh
+sudo ./password_management.sh
+
+## 7. Run Verification & Reporting Script (Task 5)
+chmod +x verify_accounts.sh
+sudo ./verify_accounts.sh
+
+## 8. Spot-Check Individual User Accounts
+id dev01
+getent passwd dev01
+sudo passwd -S dev01
+sudo chage -l dev01
+sudo ls -l /root/day1_account_backup/initial_credentials.csv
+
+## 9. Manual Verification Queries
+# Count all 100 created users
+getent passwd | grep -E '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:' | wc -l
+
+# Count unique UIDs among the 100 users
+getent passwd | grep -E '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:' | cut -d: -f3 | sort -u | wc -l
+
+# Check primary group membership count per department
+for grp in developers testers devops support hr finance sales marketing designers analysts; do
+    gid=$(getent group "$grp" | cut -d: -f3)
+    cnt=$(getent passwd | awk -F: -v g="$gid" '$4 == g' | wc -l)
+    echo "$grp: $cnt"
+done
+
+## 10. Idempotency Testing (Re-run Scripts)
+sudo ./user_management.sh
+sudo ./password_management.sh
+
+## Security Note
+# Never display or commit /root/day1_account_backup/initial_credentials.csv or /etc/shadow backups.

@@ -1,0 +1,76 @@
+# Day 3 – Service Management Using systemctl Commands
+# Author: RISHIKESH | Register Number: 7376241EC274
+# SAFETY: Always check service purpose and dependencies before stopping/disabling any service.
+
+## Task 1 – User-Level Services
+# List available user service unit files
+systemctl --user list-unit-files --type=service
+
+# List enabled user services
+systemctl --user list-unit-files --type=service --state=enabled
+
+# List running user services
+systemctl --user list-units --type=service --state=running
+
+# Enable and start a required user service immediately (example: pipewire)
+# systemctl --user enable --now pipewire.service pipewire-pulse.service
+
+# Verify status of a user service
+# systemctl --user is-enabled pipewire.service
+# systemctl --user is-active pipewire.service
+# systemctl --user status pipewire.service
+
+## Task 2 – System-Level Services
+# List all installed system service unit files
+systemctl list-unit-files --type=service
+
+# List currently running system services
+systemctl list-units --type=service --state=running
+
+# List enabled system services
+systemctl list-unit-files --type=service --state=enabled
+
+# Check status and dependencies before making any change
+# systemctl status <service-name>
+# systemctl list-dependencies --reverse <service-name>
+
+# Disable and stop an unnecessary service (run only after confirming it is not required!)
+# sudo systemctl disable --now <service-name>
+
+# Verify final state
+# systemctl is-enabled <service-name>
+# systemctl is-active <service-name>
+
+## Task 3 – Network Listening Services
+# List listening TCP/UDP sockets with process names and PIDs
+sudo ss -tulnp
+
+# Alternative scan on localhost using nmap (if installed)
+# sudo nmap -sT -sU -p- localhost
+
+## Task 4 – Service Optimization Review (cups, cron, atd)
+# Check unit files
+systemctl list-unit-files cups.service cron.service atd.service
+
+# Check enabled & active states
+systemctl is-enabled cups.service cron.service atd.service
+systemctl is-active cups.service cron.service atd.service
+
+# Detailed status
+systemctl status cups.service cron.service atd.service --no-pager
+
+# Example actions (ONLY if confirmed unnecessary in your environment):
+# sudo systemctl disable --now cups.service   # Only if printing is not required
+# sudo systemctl disable --now atd.service    # Only if one-time scheduled jobs are not required
+# NOTE: Do NOT disable cron.service if scheduled tasks are required.
+
+## Task 5 – Final Verification
+systemctl --failed
+systemctl list-units --type=service --state=running
+systemctl list-unit-files --type=service
+systemctl --user list-units --type=service --state=running
+sudo ss -tulnp
+
+## Run Read-Only Audit Script
+chmod +x service_audit.sh
+./service_audit.sh

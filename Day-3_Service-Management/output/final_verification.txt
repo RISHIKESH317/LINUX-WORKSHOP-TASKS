@@ -1,0 +1,13 @@
+Day 3 - Service Management Final Verification
+Author: RISHIKESH | Register Number: 7376241EC274
+Status: PENDING EXECUTION ON UBUNTU LINUX
+
+Run ./service_audit.sh on your Ubuntu Linux VM/lab system to populate this file with:
+1. Failed system services (systemctl --failed)
+2. Currently running system services (systemctl list-units --type=service --state=running)
+3. Installed system service unit files (systemctl list-unit-files --type=service)
+4. User-level services (systemctl --user list-unit-files / list-units)
+5. Review status of cups.service, cron.service, and atd.service
+6. Listening network sockets and associated processes (sudo ss -tulnp)
+
+Note: No fabricated command outputs are recorded in this template.

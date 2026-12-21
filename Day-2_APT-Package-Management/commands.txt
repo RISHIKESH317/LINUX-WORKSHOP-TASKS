@@ -1,0 +1,55 @@
+# Day 2 – APT Package Management Commands
+# Author: RISHIKESH | Register Number: 7376241EC274
+
+## Task 1 – Check Package Installation Status (tree)
+dpkg -s tree
+dpkg -s tree | grep Status
+
+## Task 2 – Update Index & Install After Confirmation
+sudo apt update
+sudo apt install tree
+
+# Verify installation succeeded
+dpkg -s tree | grep Status
+dpkg-query -W -f='Package: ${Package}\nVersion: ${Version}\nStatus: ${Status}\n' tree
+
+## Task 3 – Display Package Information
+apt show tree
+
+## Task 4 – Check Repository Information and Versions
+apt policy tree
+
+## Task 5 – List Package Contents
+dpkg -L tree
+dpkg -L tree | grep '/bin/'
+dpkg -L tree | grep '/doc/'
+dpkg -L tree | grep '/man/'
+
+## Task 6 – Identify Package Ownership
+dpkg -S /usr/bin/tree
+ls -l /usr/bin/tree
+tree --version
+
+## Task 7 – Additional Operations & Package Removal
+dpkg-query -W -f='Installed Version: ${Version}\n' tree
+apt list --upgradable 2>/dev/null | grep '^tree/'
+dpkg -L tree
+dpkg -S "$(command -v tree)"
+
+# Remove package (keeps configuration files if any)
+sudo apt remove tree
+
+# Optional: purge package (removes configuration files too)
+# sudo apt purge tree
+
+# Verify removal
+dpkg -s tree
+hash -r
+command -v tree
+ls -l /usr/bin/tree
+
+## Advanced Script Execution
+chmod +x package_manager.sh
+./package_manager.sh tree
+# Multiple packages example:
+# ./package_manager.sh tree htop
